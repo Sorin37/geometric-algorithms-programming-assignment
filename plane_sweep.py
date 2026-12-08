@@ -1,5 +1,5 @@
 import math
-
+from avl_tree import insert, delete, inOrderTraversal, getPredecessorSuccessor
 
 def plane_sweep(H, P, d, increment = 1):
     """
@@ -52,10 +52,36 @@ def plane_sweep(H, P, d, increment = 1):
 
         ordered_vertices_by_sweep.extend(ordered_vertices_on_sweep)
 
-    for x, y, status in ordered_vertices_by_sweep:
-        print(x, y, status)
+    # treat the cases
+    house_dict = {}
+    root = None
 
-    return min_y, max_y
+    for x, y, status in ordered_vertices_by_sweep:
+        if status == 'start':
+            house_dict[(x, y - d)] = 0
+
+            root = insert(root, (x, y - d))
+
+        if status == 'particle':
+            root = insert(root, (x, y))
+
+            left, right = getPredecessorSuccessor(root, (x, y))
+
+            if left is not None:
+                if left[0] + d >= x:
+                    house_dict[left] += 1
+
+            if right is not None:
+                if right[0] - d <= x:
+                    house_dict[right] += 1
+
+            root = delete(root, (x, y))
+
+
+        if status == 'end':
+            root = delete(root, (x, y + d))
+
+    return house_dict
 
 def infinity_norm_distance(x1, y1, x2, y2):
     return max([abs(x1-x2), abs(y1-y2)])
