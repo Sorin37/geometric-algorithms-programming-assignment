@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import heapq
 from bintrees import RBTree
 import time
+from tqdm import tqdm
 
 # generates n points (particles)
 # generates m points (houses)
@@ -21,7 +22,7 @@ def generate_instance(n, m, min_coord, max_coord, d, seed = 0):
     # generate houses
     x_values_houses = []
     y_values_houses = []
-    for _ in range(m):
+    for _ in tqdm(range(m)):
         new_x = random.randint(min_coord, max_coord)
         new_y = random.randint(min_coord, max_coord)
 
@@ -155,7 +156,7 @@ def check_validity(point_counts_correct, point_counts_test):
 
 def main():
     d = 10
-    x_p, y_p, x_h, y_h = generate_instance(10000, 100, 0, 1000, d, 0)
+    x_p, y_p, x_h, y_h = generate_instance(10**4, 10**4, 0, 10**8, d, 0)
     # print("Particles:")
     # print_points(x_p, y_p)
     # print("Houses:")

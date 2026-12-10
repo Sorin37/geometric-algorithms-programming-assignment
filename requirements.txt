@@ -1,3 +1,4 @@
 matplotlib
 jupyterlab
 numpy
+ipywidgets
