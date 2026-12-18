@@ -2,3 +2,4 @@ matplotlib
 jupyterlab
 numpy
 ipywidgets
+scipy
